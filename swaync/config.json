@@ -1,0 +1,71 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 8,
+  "control-center-margin-left": 0,
+  "control-center-width": 500,
+  "control-center-height": 560,
+  "fit-to-screen": false,
+  "notification-window-width": 400,
+  "notification-icon-size": 48,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "widgets": [
+    "buttons-grid#power",
+    "buttons-grid#bluetooth",
+    "volume",
+    "title",
+    "dnd",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear All"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "buttons-grid#power": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰐥  Shutdown",
+          "command": "systemctl poweroff"
+        },
+        {
+          "label": "󰜉  Reboot",
+          "command": "systemctl reboot"
+        },
+        {
+          "label": "󰍃  Logout",
+          "command": "sh -c 'loginctl terminate-user $USER'"
+        }
+      ]
+    },
+    "buttons-grid#bluetooth": {
+      "buttons-per-row": 1,
+      "actions": [
+        {
+          "label": "󰂯  Bluetooth",
+          "type": "toggle",
+          "active": false,
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && bluetoothctl power on || bluetoothctl power off'",
+          "update-command": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && echo true || echo false'"
+        }
+      ]
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": false
+    }
+  }
+}

@@ -1,0 +1,258 @@
+/* ~/.config/swaync/style.css
+ * Matches the waybar theme (Catppuccin Mocha palette sampled from the bar)
+ */
+
+@define-color base     #1e1e2e;  /* every background */
+@define-color surface  #292938;  /* borders, hover, slider track (waybar pill shade) */
+@define-color white    #ffffff;  /* text */
+@define-color blue     #89b4fa;  /* same blue as the clock/date */
+@define-color mauve    #cba6f7;  /* active workspace / power button */
+@define-color red      #f38ba8;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace; /* set to your waybar font */
+  font-size: 13px;
+  color: @white;
+  text-shadow: none;
+  box-shadow: none;
+  outline: none;
+}
+
+/* ---------- Popup notifications ---------- */
+
+.floating-notifications.background {
+  background: transparent;
+}
+
+.notification-row {
+  outline: none;
+  background: transparent;
+}
+
+.notification-row .notification-background {
+  padding: 6px 12px;
+}
+
+.notification-row .notification-background .notification {
+  background: @base;
+  border: 1px solid @surface;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.notification-row .notification-background .notification.critical {
+  border: 1px solid @red;
+}
+
+.notification-content {
+  background: transparent;
+  padding: 10px;
+}
+
+.notification-default-action,
+.notification-action {
+  background: transparent;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.notification-default-action:hover {
+  background: @surface;
+}
+
+/* Title: waybar-time blue + bold. Body: white. */
+.notification .summary {
+  color: @blue;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.notification .body {
+  color: @white;
+  font-weight: normal;
+}
+
+.notification .time {
+  color: @white;
+  font-size: 11px;
+}
+
+.notification .image,
+.notification .app-icon {
+  border-radius: 6px;
+  margin-right: 8px;
+}
+
+.notification .close-button {
+  background: @base;
+  color: @white;
+  border: 1px solid @surface;
+  border-radius: 6px;
+  margin: 6px;
+  padding: 2px;
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.notification .close-button:hover {
+  background: @red;
+  color: @base;
+}
+
+.notification-action {
+  background: @base;
+  border: 1px solid @surface;
+  border-radius: 6px;
+  margin: 4px;
+  padding: 4px 8px;
+}
+
+.notification-action:hover {
+  background: @surface;
+}
+
+/* ---------- Control center ---------- */
+
+.control-center {
+  background: @base;
+  border: 1px solid @surface;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.blank-window {
+  background: transparent;
+}
+
+/* ---------- Top widgets: power / bluetooth ---------- */
+
+.widget-buttons-grid {
+  background: @base;
+  border: 1px solid @surface;
+  border-radius: 8px;
+  margin: 8px 8px 0 8px;
+  padding: 4px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: @base;
+  color: @white;
+  border: 1px solid @surface;
+  border-radius: 6px;
+  margin: 2px;
+  padding: 8px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background: @surface;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: @mauve;
+  border-color: @mauve;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked label {
+  color: @base;
+  font-weight: bold;
+}
+
+/* ---------- Top widget: sound slider ---------- */
+
+.widget-volume {
+  background: @base;
+  border: 1px solid @surface;
+  border-radius: 8px;
+  margin: 8px 8px 0 8px;
+  padding: 8px;
+}
+
+.widget-volume label {
+  color: @white;
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.widget-volume button {
+  background: @base;
+  border: 1px solid @surface;
+  border-radius: 6px;
+}
+
+.widget-volume button:hover {
+  background: @surface;
+}
+
+scale trough {
+  background: @surface;
+  border-radius: 6px;
+  min-height: 8px;
+}
+
+scale highlight {
+  background: @blue;
+  border-radius: 6px;
+}
+
+scale slider {
+  background: @white;
+  border-radius: 6px;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+/* ---------- Title, Clear All, Do Not Disturb ---------- */
+
+.widget-title {
+  margin: 8px;
+  font-size: 16px;
+}
+
+.widget-title > label {
+  color: @blue;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.widget-title > button {
+  background: @base;
+  color: @white;
+  border: 1px solid @surface;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+  background: @surface;
+}
+
+.widget-dnd {
+  margin: 8px;
+}
+
+.widget-dnd > label {
+  color: @blue;
+  font-weight: bold;
+}
+
+.widget-dnd > switch {
+  background: @base;
+  border: 1px solid @surface;
+  border-radius: 12px;
+}
+
+.widget-dnd > switch:checked {
+  background: @mauve;
+  border-color: @mauve;
+}
+
+.widget-dnd > switch slider {
+  background: @white;
+  border-radius: 12px;
+  min-width: 18px;
+  min-height: 18px;
+}
